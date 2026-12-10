@@ -1,8 +1,5 @@
-/* =========================================
-   Estilos específicos de la página Inicio
-   ========================================= */
 
-/* Sección de reseñas (3 columnas) */
+/* Sección de reseñas */
 #reviews {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -52,7 +49,7 @@
     color: #666;
 }
 
-/* Sección de tarjetas destacadas (3 columnas) */
+/* Sección de tarjetas destacadas */
 #fotos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -102,7 +99,7 @@
     text-decoration: underline;
 }
 
-/* Sección de preguntas frecuentes (2 columnas) */
+/* Sección de preguntas frecuentes */
 #faq {
     display: grid;
     grid-template-columns: 1fr 1.2fr;

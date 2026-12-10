@@ -1,0 +1,95 @@
+
+/* Título principal centrado */
+.tituloPagina {
+    text-align: center;
+    font-size: 3.2rem;
+    color: #222;
+    margin: 40px 0 30px 0;
+}
+
+/* Contenedor de cada categoría del menú */
+.categoriaMenu {
+    max-width: 1100px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.categoriaMenu h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Línea separadora debajo del nombre de la categoría */
+.categoriaMenu hr {
+    width: 100%;
+    margin: 10px 0 28px 0;
+    background-color: #999;
+}
+
+/* Cuadrícula para los platillos */
+.contenedorPlatillos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+/* Tarjeta individual de cada platillo */
+.tarjetaPlatillo {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.tarjetaPlatillo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background-color: #d9d9d9;
+    margin-bottom: 14px;
+}
+
+.tarjetaPlatillo h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.7rem;
+    color: #222;
+}
+
+.tarjetaPlatillo .precio {
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 500;
+    color: #222;
+}
+
+.tarjetaPlatillo .descripcion {
+    margin: 0 0 12px 0;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: #444;
+    flex: 1;
+}
+
+.tarjetaPlatillo .tamanos {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #666;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 992px) {
+    .contenedorPlatillos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 576px) {
+    .contenedorPlatillos {
+        grid-template-columns: 1fr;
+    }
+}

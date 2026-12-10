@@ -1,0 +1,89 @@
+/* =========================================
+   Estilos específicos de la página Promociones
+   ========================================= */
+
+/* Título principal centrado */
+.tituloPagina {
+    text-align: center;
+    font-size: 3.2rem;
+    color: #222;
+    margin: 40px 0 30px 0;
+}
+
+/* Contenedor de cada categoría de ofertas */
+.categoriaPromo {
+    max-width: 1100px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.categoriaPromo h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Línea separadora debajo del nombre de la categoría */
+.categoriaPromo hr {
+    width: 100%;
+    margin: 10px 0 28px 0;
+    background-color: #999;
+}
+
+/* Carrusel horizontal con barra deslizadora para las promociones */
+.contenedorPromos {
+    display: flex;
+    gap: 30px;
+    overflow-x: scroll;
+    padding-bottom: 16px;
+}
+
+/* Tarjeta individual de cada promoción */
+.tarjetaPromo {
+    flex: 0 0 345px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjetaPromo img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background-color: #d9d9d9;
+    margin-bottom: 18px;
+}
+
+.tarjetaPromo h3 {
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+    color: #222;
+}
+
+.tarjetaPromo p {
+    margin: 0 0 18px 0;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: #444;
+    flex: 1;
+}
+
+.tarjetaPromo a {
+    color: #222;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.tarjetaPromo a:hover {
+    text-decoration: underline;
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 576px) {
+    .tarjetaPromo {
+        flex: 0 0 270px;
+    }
+}

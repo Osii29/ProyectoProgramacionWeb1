@@ -1,0 +1,48 @@
+/* =========================================
+   Estilos específicos de la página Galería
+   ========================================= */
+
+/* Título principal centrado */
+.tituloPagina {
+    text-align: center;
+    font-size: 3.2rem;
+    color: #222;
+    margin: 40px 0 35px 0;
+}
+
+/* Cuadrícula de 3 columnas para las fotografías */
+.galeriaCont {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 70px auto;
+    padding: 0 20px;
+}
+
+/* Contenedor de cada fotografía */
+.fotoGaleria {
+    margin: 0;
+}
+
+.fotoGaleria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background-color: #d9d9d9;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 992px) {
+    .galeriaCont {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 576px) {
+    .galeriaCont {
+        grid-template-columns: 1fr;
+    }
+}
