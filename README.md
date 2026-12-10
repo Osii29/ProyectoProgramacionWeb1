@@ -29,7 +29,9 @@ ProyectoProgramacionWeb1/
 │   ├── galeria.css          # Estilos de la cuadrícula de galería
 │   └── promociones.css      # Estilos de las tarjetas de ofertas
 ├── docs/
-│   └── documentacion.md     # Diseño previo, maquetado, paleta, tipografía y bitácora de cambios
+│   ├── documentacion.md     # Diseño previo, maquetado, paleta, tipografía y bitácora de cambios
+│   ├── documentacion.pdf    # Versión en PDF de la documentación para entrega
+│   └── img/                 # Capturas de los bocetos realizados en wireframe.cc
 ├── img/
 │   ├── inicio/              # Logo, íconos de redes e imágenes de portada
 │   ├── menu/                # Fotografías de platillos, postres, bebidas y paquetes

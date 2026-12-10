@@ -8,15 +8,15 @@
 
 ## 1. Idea general y diseño previo
 
-Para el proyecto elegimos hacer el sitio web y menú digital del restaurante **The Bear**, inspirado en el restaurante de la serie ubicada en el barrio de River North, Chicago. La idea fue combinar la esencia del local original de sándwiches (*The Original Beef*) con la etapa más formal del restaurante, ofreciendo platos fuertes, postres, bebidas y paquetes dentro de una interfaz limpia y fácil de recorrer.
+Para el proyecto elegimos hacer el sitio web y menú digital del restaurante **The Bear**, inspirado en el restaurante de la serie ubicada en el barrio de River North, Chicago (`666 N. Orleans St.`). La idea fue combinar la esencia del local original de sándwiches (*The Original Beef*) con la etapa más formal del restaurante, ofreciendo platos fuertes, postres, bebidas y paquetes dentro de una interfaz limpia y fácil de recorrer.
 
-Antes de empezar a escribir el código definimos tres reglas base para cumplir con los requisitos y restricciones de la materia:
+Antes de pasar al código armamos los bocetos de las cuatro pantallas en **Wireframe.cc** y definimos tres reglas base para cumplir con los requisitos y restricciones de la materia:
 
 1. **Cero librerías o frameworks externos:** Todo el maquetado y diseño responsivo tenía que resolverse únicamente con etiquetas semánticas de HTML5 y hojas de estilo CSS3 hechas por nosotros (sin Bootstrap, Tailwind, fuentes externas ni scripts de terceros).
-2. **Separación de estilos globales y específicos:** Como las cuatro páginas comparten el mismo encabezado y pie de página, decidimos crear un archivo general (`css/styles.css`) para la estructura base y una hoja de estilo independiente para cada vista (`inicio.css`, `menu.css`, `galeria.css` y `promociones.css`). Así evitamos tener un solo archivo CSS gigante y difícil de leer.
-3. **Privacidad y SEO:** En el `<head>` de todas las páginas incluimos metadatos propios de cada sección (`description`, `keywords`, `robots` y `author`) junto con el ícono de la pestaña (`logo.png`). En el `<footer>` cuidamos incluir únicamente datos ficticios/públicos del restaurante, el nombre del equipo, la materia y la leyenda de derechos de autor, sin poner datos personales.
+2. **Separación de estilos globales y específicos:** Como las cuatro páginas comparten el mismo encabezado y pie de página, decidimos crear un archivo general (`css/styles.css`) para la estructura base y una hoja de estilo independiente para cada vista (`inicio.css`, `menu.css`, `galeria.css` y `promociones.css`). Así evitamos tener un solo archivo CSS gigante y difícil de mantener.
+3. **Privacidad y SEO:** En el `<head>` de todas las páginas incluimos metadatos propios de cada sección (`description`, `keywords`, `robots` y `author`) junto con el ícono de la pestaña (`logo.png`). En el `<footer>` cuidamos incluir únicamente datos del restaurante, el nombre del equipo, la materia y la leyenda de derechos de autor, sin poner información personal ni privada.
 
-### Organización de carpetas acordada
+### Organización de carpetas del proyecto
 
 ```text
 ProyectoProgramacionWeb1/
@@ -29,7 +29,13 @@ ProyectoProgramacionWeb1/
 │   ├── galeria.css
 │   └── promociones.css
 ├── docs/
-│   └── documentacion.md
+│   ├── documentacion.md
+│   ├── documentacion.pdf
+│   └── img/
+│       ├── wireframe_inicio.png
+│       ├── wireframe_menu.png
+│       ├── wireframe_galeria.png
+│       └── wireframe_promociones.png
 ├── img/
 │   ├── inicio/
 │   ├── menu/
@@ -43,110 +49,85 @@ ProyectoProgramacionWeb1/
 
 ---
 
-## 2. Maquetado de las páginas
+## 2. Maquetado previo de las páginas (Wireframes)
 
-En las cuatro vistas mantuvimos la misma base en el `body` usando `display: flex; flex-direction: column; min-height: 100vh;` y `main { flex: 1; }`, con el fin de que el pie de página siempre quede pegado hasta abajo sin importar cuánto contenido tenga la sección.
+Los bocetos previos de las cuatro secciones se realizaron en `wireframe.cc`. En todas las vistas mantuvimos la misma estructura base en el `body` usando `display: flex; flex-direction: column; min-height: 100vh;` y `main { flex: 1; }`, con el fin de que el pie de página siempre quede al fondo de la ventana.
 
-Para el encabezado (`#encabezado`) utilizamos `display: grid` con tres columnas (`1fr auto 1fr`): en la primera va el contenedor del logo con el nombre del restaurante y en la columna central va la barra `<nav>`. Dejar la tercera columna libre nos sirvió para que los enlaces de navegación quedaran centrados respecto al ancho total de la pantalla y no empujados por el tamaño del logo.
+Para el encabezado (`#encabezado`) utilizamos `display: grid` con tres columnas (`1fr auto 1fr`): en la primera va el contenedor del logo con el nombre del restaurante y en la columna central va la barra `<nav>`. Dejar la tercera columna libre nos sirvió para que los enlaces de navegación quedaran centrados respecto al ancho total de la pantalla.
+
+### Enlaces a los maquetados en línea
+
+- **Página principal (Inicio):** https://wireframe.cc/k4UpjF
+- **Menú de comida:** https://wireframe.cc/rJvu7k
+- **Galería:** https://wireframe.cc/0Xgx4l
+- **Promociones (Ofertas):** https://wireframe.cc/6afutv
+
+---
 
 ### 2.1 Página principal (`index.html`)
 
-Se diseñó como punto de entrada para presentar el restaurante, dar confianza con reseñas de comensales, enlazar a las otras tres secciones del sitio y responder dudas básicas antes de visitar el lugar.
+- **Enlace del boceto:** https://wireframe.cc/k4UpjF
 
-```text
-+-------------------------------------------------------------------+
-| [Logo] The Bear        Inicio | Menú | Galería | Promociones      |
-+-------------------------------------------------------------------+
-|  +---------------------------+   ¿Quiénes somos?                  |
-|  |   Imagen fachada local    |   Descripción general del          |
-|  |      (contenido1.png)     |   restaurante en Chicago.          |
-|  +---------------------------+                                    |
-+-------------------------------------------------------------------+
-|  [ Reseña 1 ]            [ Reseña 2 ]            [ Reseña 3 ]     |
-|  Cita + Avatar           Cita + Avatar           Cita + Avatar    |
-+-------------------------------------------------------------------+
-|  ---------------------------------------------------------------  |
-|  [ Tarjeta Menú ]        [ Tarjeta Galería ]     [ Tarjeta Promo ]|
-|  Foto + texto + link     Foto + texto + link     Foto + texto+link|
-|  ---------------------------------------------------------------  |
-+-------------------------------------------------------------------+
-|  FAQ (Título e intro)    |  Pregunta 1 y respuesta                |
-|                          |  Pregunta 2 y respuesta                |
-|                          |  Pregunta 3 y respuesta                |
-+-------------------------------------------------------------------+
-|  Footer: Dirección + Redes               Equipo + Materia         |
-|                       © Derechos reservados                       |
-+-------------------------------------------------------------------+
-```
+Se diseñó como punto de entrada para presentar el restaurante, mostrar reseñas de comensales y críticos, enlazar a las otras tres secciones del sitio y responder preguntas frecuentes antes de visitar el lugar.
 
-- **Presentación (`#principal`):** Hecha con Flexbox para alinear verticalmente la fotografía principal (con sombra `box-shadow`) a la izquierda y el bloque de texto a la derecha.
+![Maquetado previo de la página de Inicio](img/wireframe_inicio.png)
+
+- **Presentación (`#principal`):** Hecha con Flexbox para alinear la fotografía principal del local (con sombra `box-shadow`) a la izquierda y el bloque de texto (*¿Quiénes somos?*) a la derecha.
 - **Reseñas (`#reviews`) y Tarjetas destacadas (`#fotos`):** Ambas secciones usan CSS Grid de 3 columnas iguales (`repeat(3, 1fr)`) con un ancho máximo de `1100px` centrado.
-- **Preguntas frecuentes (`#faq`):** Distribuida en 2 columnas (`1fr 1.2fr`), dejando el encabezado de la sección a la izquierda y la lista de preguntas apiladas con Flexbox a la derecha.
+- **Preguntas frecuentes (`#faq`):** Distribuida en 2 columnas (`1fr 1.2fr`), dejando el título y descripción a la izquierda y la lista de preguntas apiladas con Flexbox a la derecha.
+
+---
 
 ### 2.2 Menú de comida (`pages/menu.html`)
 
-El menú se dividió en cuatro bloques `<section>` identificados por categoría: **Platos Fuertes**, **Postres**, **Bebidas** y **Paquetes**.
+- **Enlace del boceto:** https://wireframe.cc/rJvu7k
 
-```text
-+-------------------------------------------------------------------+
-|                            Menú (H1)                              |
-+-------------------------------------------------------------------+
-|  Categoría (Platos Fuertes / Postres / Bebidas / Paquetes)        |
-|  ---------------------------------------------------------------  |
-|  +-------------+  +-------------+  +-------------+  +-----------+ |
-|  | Foto (1:1)  |  | Foto (1:1)  |  | Foto (1:1)  |  | Foto(1:1) | |
-|  | Nombre      |  | Nombre      |  | Nombre      |  | Nombre    | |
-|  | $Precio     |  | $Precio     |  | $Precio     |  | $Precio   | |
-|  | Descripción |  | Descripción |  | Descripción |  | Descrip.  | |
-|  | Tamaños     |  | Tamaños     |  | Tamaños     |  | Tamaños   | |
-|  +-------------+  +-------------+  +-------------+  +-----------+ |
-+-------------------------------------------------------------------+
-```
+El menú muestra los productos organizados por categoría mediante bloques `<section>` separados por una línea horizontal (`<hr>`): **Platos Fuertes**, **Postres**, **Bebidas** y **Paquetes**.
+
+![Maquetado previo de la página de Menú](img/wireframe_menu.png)
 
 - Cada categoría usa `.contenedorPlatillos` con `grid-template-columns: repeat(4, 1fr)`.
-- Dentro de cada `.tarjetaPlatillo` usamos Flexbox en columna con `flex: 1` en la descripción para que el renglón de tamaños (Chico, Mediano y Grande con sus precios) quede alineado a la misma altura entre tarjetas vecinas aunque una descripción sea un poco más larga que otra.
+- Dentro de cada `.tarjetaPlatillo` usamos Flexbox en columna con imagen cuadrada (`aspect-ratio: 1 / 1`), título, precio en cursiva, descripción breve con `flex: 1` y el renglón inferior de tamaños disponibles (Chico, Mediano y Grande con su precio correspondiente).
+
+---
 
 ### 2.3 Galería (`pages/galeria.html`)
 
-Se planteó como un mosaico visual limpio sin saturarlo de texto, usando etiquetas `<figure>` con su atributo `alt` descriptivo en cada imagen:
+- **Enlace del boceto:** https://wireframe.cc/0Xgx4l
+
+Se planteó como un mosaico visual limpio sin saturarlo de texto, usando etiquetas semánticas `<figure>` con su atributo `alt` descriptivo en cada fotografía:
+
+![Maquetado previo de la página de Galería](img/wireframe_galeria.png)
 
 - Cuadrícula `.galeriaCont` de 3 columnas (`repeat(3, 1fr)`) con separación de `20px`.
 - Incluye 12 fotografías cuadradas (`aspect-ratio: 1 / 1`) repartidas en cuatro temas: instalaciones del restaurante (salón, cocina abierta y barra), platillos destacados, eventos especiales y momentos del equipo durante el servicio.
 
+---
+
 ### 2.4 Promociones (`pages/promociones.html`)
 
-Para no repetir exactamente la misma cuadrícula estática del menú, en la página de ofertas agrupamos las promociones en dos categorías (**Comida** y **Postres y Bebidas**) y armamos un contenedor deslizable horizontalmente usando solo CSS:
+- **Enlace del boceto:** https://wireframe.cc/6afutv
 
-```text
-+-------------------------------------------------------------------+
-|                           Ofertas (H1)                            |
-+-------------------------------------------------------------------+
-|  Categoría (Comida / Postres y Bebidas)                           |
-|  ---------------------------------------------------------------  |
-|  +-------------------+  +-------------------+  +----------------+ |
-|  | Imagen (220px)    |  | Imagen (220px)    |  | Imagen (220px) | |
-|  | Título promo      |  | Título promo      |  | Título promo   | |
-|  | Condiciones/cupón |  | Condiciones/cupón |  | Condiciones    | |
-|  | Ver más ->        |  | Ver más ->        |  | Ver más ->     | |
-|  +-------------------+  +-------------------+  +----------------+ |
-|  <================= barra desplazamiento (overflow-x) ==========> |
-+-------------------------------------------------------------------+
-```
+Tal como se definió desde el maquetado en `wireframe.cc`, en la vista de ofertas agrupamos las promociones en dos categorías (**Comida** y **Postres y Bebidas**) con una barra de desplazamiento horizontal debajo de cada fila:
 
-- El contenedor `.contenedorPromos` utiliza `display: flex` con `overflow-x: scroll`, mientras que cada `.tarjetaPromo` mantiene un ancho fijo de `345px` (`270px` en celulares) para poder recorrer las promociones lateralmente sin necesidad de JavaScript.
+![Maquetado previo de la página de Promociones](img/wireframe_promociones.png)
+
+- El contenedor `.contenedorPromos` utiliza `display: flex` con `overflow-x: scroll`, mientras que cada `.tarjetaPromo` mantiene un ancho fijo de `345px` (`270px` en celulares) para recorrer las tarjetas lateralmente usando únicamente CSS, sin depender de JavaScript.
+
+---
 
 ### 2.5 Diseño responsivo
 
 Agregamos puntos de quiebre con `@media` queries según las necesidades de cada vista:
-- Hasta `992px` (tabletas): las cuadrículas de 4 columnas del menú y de 3 columnas de la galería pasan a 2 columnas.
-- Hasta `768px`: las secciones de reseñas, tarjetas destacadas y FAQ de la página de inicio pasan a 1 sola columna.
-- Hasta `576px` (teléfonos): el menú y la galería pasan a 1 columna y las tarjetas de promociones reducen su ancho para caber cómodamente en pantalla.
+- **Hasta `992px` (tabletas):** las cuadrículas de 4 columnas del menú y de 3 columnas de la galería pasan a 2 columnas.
+- **Hasta `768px`:** las secciones de reseñas, tarjetas destacadas y FAQ de la página de inicio pasan a 1 sola columna.
+- **Hasta `576px` (teléfonos):** el menú y la galería pasan a 1 columna y las tarjetas de promociones reducen su ancho para adaptarse a pantallas pequeñas.
 
 ---
 
 ## 3. Paleta de colores
 
-Elegimos una paleta sobria en blanco y escala de grises. Tomamos esta decisión porque va de acuerdo con la estética minimalista del restaurante *The Bear* (paredes claras, cocina de acero, uniforme blanco y fachada oscura) y además hace que los colores reales de la comida resalten mucho más sin chocar con fondos llamativos.
+Elegimos una paleta sobria en blanco y escala de grises, siguiendo el mismo contraste limpio de los maquetados. Tomamos esta decisión porque va de acuerdo con la estética minimalista del restaurante *The Bear* y hace que las fotografías de los platillos y del local resalten sin competir con fondos llamativos.
 
 | Uso en el sitio | Valor en CSS | Hexadecimal aprox. |
 | :--- | :--- | :--- |
@@ -174,14 +155,14 @@ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 ```
 
 **Motivo de la elección:**  
-Buscábamos una letra *sans-serif* limpia, moderna y fácil de leer tanto en descripciones cortas como en precios. Al usar fuentes nativas del sistema evitamos importar archivos externos (como Google Fonts), cumpliendo estrictamente con la restricción de no apoyarnos en recursos externos y logrando que la página cargue de inmediato.
+Buscábamos una letra *sans-serif* limpia, moderna y fácil de leer tanto en descripciones cortas como en precios. Al usar fuentes nativas del sistema evitamos importar archivos externos (como Google Fonts), cumpliendo con la restricción de no apoyarnos en recursos externos y logrando que la página cargue de inmediato.
 
 **Escala de tamaños con `rem`:**  
-Configuramos `html { font-size: 10px; }` para que `1rem` equivalga exactamente a `10px` y fuera mucho más directo calcular los tamaños:
+Configuramos `html { font-size: 10px; }` para que `1rem` equivalga exactamente a `10px` y fuera más directo calcular las medidas:
 - Texto base del `body`: `1.6rem` (`16px`).
 - Encabezado de FAQ: `3.6rem` (`36px`).
 - Títulos principales de página (`.tituloPagina`): `3.2rem` (`32px`).
-- Títulos de tarjetas destacadas/promociones y precios del menú: `2rem` (`20px`, usando cursiva `italic` en los precios para distinguirlos rápido del título).
+- Títulos de tarjetas destacadas/promociones y precios del menú: `2rem` (`20px`, usando cursiva `italic` en los precios para distinguirlos rápido).
 - Subtítulos de categoría (`h2`): `1.8rem` (`18px`).
 - Nombres de platillos y preguntas del FAQ (`h3`): `1.7rem` (`17px`).
 - Descripciones de platillos: `1.4rem` (`14px`).
@@ -191,25 +172,25 @@ Configuramos `html { font-size: 10px; }` para que `1rem` equivalga exactamente a
 
 ## 5. Cambios de diseño, errores y omisiones corregidos en el desarrollo
 
-A lo largo de los commits fuimos detectando varios detalles de organización, estilo y requisitos que tuvimos que ajustar sobre la marcha:
+Comparando los maquetados originales de `wireframe.cc` y los primeros commits contra la versión final del sitio, estos fueron los ajustes y correcciones que realizamos durante el desarrollo:
 
-1. **Unificación de nombres de clases e IDs a `camelCase`:**  
-   En la primera versión de `index.html` habíamos escrito nombres combinando guiones y mayúsculas iniciales (por ejemplo `logo-cont`, `#Navegacion`, `footer-p`, `footer-t` y `footer-copy`). Cuando empezamos a darle formato al encabezado y al pie de página notamos que esa mezcla iba a provocarnos errores de dedo en las demás vistas, así que reescribimos todos los selectores en `camelCase` (`logoCont`, `#navegacion`, `footerPrincipal`, `footerEquipo`, `footerCopyright`) antes de crear las páginas secundarias.
+1. **Adición del enlace "Inicio" y simplificación de la barra de navegación:**  
+   En los cuatro bocetos de `wireframe.cc` solo habíamos colocado los enlaces *Menu*, *Galeria* y *Promociones* en el encabezado, pensando que el usuario volvería al inicio dando clic en el logo. Además, al pasar el primer `index.html` a código usamos una lista `<ul><li>`, cuyas viñetas y márgenes por defecto complicaban el centrado. Finalmente quitamos la lista `<ul>`, dejamos enlaces `<a>` directos con Flexbox y agregamos explícitamente la opción **Inicio** en la barra de todas las páginas.
 
-2. **Simplificación de la barra de navegación y enlace a Inicio:**  
-   Al principio metimos los enlaces del menú dentro de una lista `<ul><li>` y solo habíamos puesto *Menú*, *Galería* y *Promociones* (confiando en que el usuario regresaría al inicio dando clic en el logo). Al aplicar CSS, el `padding` y las viñetas por defecto de la lista desalineaban el centrado del encabezado, y además hacía falta un botón claro para volver a la portada. Quitamos la lista `<ul>`, dejamos los enlaces `<a>` directos controlados con Flexbox (`gap: 25px`) y agregamos el enlace explícito de **Inicio**.
+2. **Omisión en el boceto del Menú (categoría Paquetes, nombres de platillos y tamaños):**  
+   En el maquetado inicial del menú (`wireframe.cc/rJvu7k`) solo habíamos dibujado tres secciones (*Platos Fuertes*, *Postres* y *Bebidas*) y las tarjetas únicamente mostraban foto, precio y descripción. Al revisar nuevamente el documento de requisitos vimos que faltaba la subsección obligatoria de **Paquetes** y detallar los **tamaños disponibles (Chico, Mediano y Grande)** con sus precios. En la implementación final agregamos el título `<h3>` de cada producto, el renglón de tamaños y la cuarta sección `#paquetes`.
 
-3. **Reorganización de las carpetas de imágenes:**  
-   En el primer borrador apuntábamos las imágenes a una sola carpeta general (`imagen/logorestaurante.png`). Al ver cuántas fotos íbamos a necesitar entre platillos, galería y promociones (más de 35 archivos), cambiamos la ruta por `img/` dividida en cuatro subcarpetas (`inicio/`, `menu/`, `galeria/` y `promociones/`) con nombres seriados (`platillo1.png`, `postre1.png`, `galeria1.png`, `promo1.png`, etc.).
+3. **Unificación de nombres de clases e IDs a `camelCase`:**  
+   En las primeras pruebas de código mezclamos selectores con guiones y mayúsculas iniciales (`logo-cont`, `#Navegacion`, `footer-p`, `footer-t`, `footer-copy`). Para evitar errores al escribir las hojas de estilo de las demás páginas, renombramos todas las clases e IDs a formato `camelCase` (`logoCont`, `#navegacion`, `footerPrincipal`, `footerEquipo`, `footerCopyright`).
 
-4. **Rediseño del pie de página e íconos de redes sociales:**  
-   Originalmente el `footer` tenía tres columnas y las redes sociales aparecían únicamente como enlaces de texto (*Instagram*, *Facebook*, *X (Twitter)*). Lo ajustamos a dos bloques principales con `justify-content: space-between` y sustituimos los textos de redes por sus íconos en PNG justo debajo de la dirección del restaurante, logrando que se viera más ordenado.
+4. **Ajuste del pie de página e íconos de redes sociales:**  
+   En el primer borrador HTML pusimos las redes sociales como enlaces de texto en una tercera columna separada, lo cual no coincidía con el diseño del maquetado. Se corrigió la distribución del `footer` para respetar el boceto original, colocando los íconos gráficos en PNG (*Instagram*, *Facebook* y *X/Twitter*) justo debajo de la dirección del restaurante.
 
-5. **Transición de `px` a unidades `rem`:**  
-   Las primeras pruebas de texto en la sección `#principal` las hicimos con medidas fijas en píxeles (`25px`). Antes de maquetar las secciones de reseñas, tarjetas, FAQ y menú decidimos definir el tamaño base de `10px` en la etiqueta `html` para manejar los demás textos con `rem` y mantener una jerarquía visual consistente entre páginas.
+5. **Reorganización de la carpeta de imágenes:**  
+   Inicialmente habíamos contemplado una sola carpeta (`imagen/logorestaurante.png`), pero al reunir más de 35 fotografías para platillos, galería y promociones decidimos cambiarla por `img/` dividida en subcarpetas por sección (`inicio/`, `menu/`, `galeria/` y `promociones/`).
 
-6. **Omisión detectada en el menú (categoría Paquetes y tamaños):**  
-   Al revisar con calma las indicaciones del PDF vimos dos puntos que no podíamos pasar por alto en `menu.html`: incluir la subsección de **Paquetes** además de platos principales, postres y bebidas, y especificar en cada producto los tamaños disponibles (**Chico, Mediano y Grande**). Agregamos la cuarta sección `#paquetes` al final del menú e incluimos el desglose de precios por tamaño al pie de cada tarjeta.
+6. **Transición de medidas fijas en `px` a unidades `rem`:**  
+   Empezamos probando tamaños de fuente en píxeles en la sección principal, pero antes de maquetar las tarjetas y el menú agregamos `html { font-size: 10px; }` en `styles.css` para trabajar la escala tipográfica con `rem` de manera uniforme.
 
-7. **Recorte uniforme de fotografías de distinto tamaño:**  
-   Como las fotografías descargadas para los platillos, instalaciones y promociones tenían resoluciones y proporciones variadas, en un inicio podían deformarse o descuadrar la altura de las tarjetas. Lo resolvimos aplicando `aspect-ratio: 1 / 1` en las tarjetas cuadradas (menú y galería), `height: 220px` en las tarjetas horizontales (destacados de inicio y promociones) y `object-fit: cover` en todas las imágenes, acompañado de un fondo `#d9d9d9` por si alguna tardaba en cargar.
+7. **Proporción uniforme de fotografías y unificación de dirección:**  
+   Al integrar fotografías reales de distintas dimensiones, aplicamos `aspect-ratio: 1 / 1` (en menú y galería) y `height: 220px` (en tarjetas horizontales) junto con `object-fit: cover` para evitar que las imágenes se deformaran o descuadraran las filas. Por último, corregimos una diferencia en el domicilio del restaurante entre el texto de bienvenida y el pie de página, unificándolo en todas las vistas como `666 N. Orleans St., Chicago`.
